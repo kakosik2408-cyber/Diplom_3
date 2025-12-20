@@ -37,7 +37,6 @@ class OrderPage(BasePage):
         )
         
         real_number = self.get_text(self.order_locators.MODAL_ORDER_NUMBER)
-        print(f"Реальный номер заказа: {real_number}")
         return real_number
     
     @allure.step('Закрыть окно заказа')

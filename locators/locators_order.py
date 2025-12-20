@@ -1,7 +1,6 @@
 from selenium.webdriver.common.by import By
-from locators.locators_base import BaseLocators
 
-class OrderFeedLocators(BaseLocators):
+class OrderFeedLocators:
     """Локаторы для раздела ленты заказов"""
     
     # Счетчики статистики

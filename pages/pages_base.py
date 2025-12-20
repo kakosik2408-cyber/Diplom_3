@@ -3,7 +3,6 @@ from selenium.webdriver.support.wait import WebDriverWait
 from locators.locators_base import BaseLocators 
 from selenium.webdriver.common.action_chains import ActionChains
 import allure
-import time
 
 
 class BasePage:
@@ -102,7 +101,10 @@ class BasePage:
         try:
             self.wait_until_visible(self.locators.MAIN_LOGOUT_BUTTON)
         except:
-            time.sleep(3)
+            self.wait_until_hidden(self.locators.MAIN_LOGIN_BUTTON)
+            self.wait.until(
+                lambda driver: "login" not in driver.current_url.lower()
+            )
     
     @allure.step('Авторизация пользователя (алиас)')
     def login_user(self, email, password):
